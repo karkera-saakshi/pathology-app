@@ -16,6 +16,8 @@ import {
 import { Picker } from "@react-native-picker/picker";
 import { router } from "expo-router";
 
+import { API_URL } from "../config/api";
+
 export default function Register() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -46,7 +48,7 @@ export default function Register() {
       setLoading(true);
 
       const response = await fetch(
-        "http://192.168.0.102:9000/api/auth/send-otp",
+        `${API_URL}/api/auth/send-otp`,
         {
           method: "POST",
           headers: {

@@ -14,6 +14,7 @@ import {
   useLocalSearchParams,
 } from "expo-router";
 
+import { API_URL } from "../config/api";
 
 export default function VerifyOtp() {
 
@@ -40,7 +41,7 @@ export default function VerifyOtp() {
     try {
 
       const response = await fetch(
-        "http://192.168.0.102:9000/api/auth/verify-otp",
+        `${API_URL}/api/auth/verify-otp`,
         {
           method: "POST",
 
